@@ -27,10 +27,12 @@ Will be extended.
 
 The host clock example demonstrates `hal::Clock` without a platform SDK or BSP:
 
+Run these commands from the repository root:
+
 ```sh
 cmake -S example -B build
 cmake --build build
 ```
 
-Run the resulting `clock` executable to see a timed wait using the standard
+Then run the generated `clock` executable to see a timed wait using the standard
 library's steady clock.
