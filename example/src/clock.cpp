@@ -1,3 +1,13 @@
+/**
+ * This example separates the HAL clock interface from its host implementation:
+ * HostClock provides the types and operations required by hal::Clock's clock
+ * source concept, while delegating timekeeping and sleeping to the C++ standard
+ * library's steady clock. Its time_point is bound to HostClock; now() adapts the
+ * steady clock's elapsed duration, and waitUntil() converts back to a steady
+ * clock time point for sleep_until(). hal::Clock<HostClock> then exposes the
+ * source through the HAL API, including waitFor(). main() uses that API to wait
+ * and report the elapsed time.
+ */
 #include "hal/Clock.hpp"
 
 #include <chrono>
