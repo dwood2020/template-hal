@@ -36,3 +36,14 @@ cmake --build build
 
 Then run the generated `clock` executable to see a timed wait using the standard
 library's steady clock.
+
+## Using as a submodule
+
+Add this repository as a submodule and include it from the parent project's
+top-level `CMakeLists.txt`:
+
+```cmake
+add_subdirectory(external/template-hal)
+
+target_link_libraries(my_application PRIVATE templateHal::templateHal)
+```
