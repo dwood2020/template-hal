@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
-project(template_hal_clock_example LANGUAGES CXX)
+
+project(templateHalExample
+    LANGUAGES CXX
+)
 
 add_subdirectory(.. template-hal)
 
